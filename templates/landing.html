@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Secure SSO{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Welcome Back! 👋</h1>
+    
+    <!-- User Information Display -->
+    <div class="user-info">
+        {% if user.picture %}
+        <img src="{{ user.picture }}" alt="Profile" class="profile-pic">
+        {% endif %}
+        
+        <div class="user-name">{{ user.name }}</div>
+        <div class="user-email">{{ user.email }}</div>
+        
+        <div class="security-badge">
+            ✓ Authenticated Session Active
+        </div>
+    </div>
+    
+    <p style="margin-top: 20px; color: #666;">
+        You are securely logged in. Your session is protected with:<br>
+        <small>
+            • HttpOnly Cookies<br>
+            • CSRF Protection (State Token)<br>
+            • Secure Session Storage<br>
+            • PKCE Authorization<br>
+            • 30-Minute Auto Timeout
+        </small>
+    </p>
+    
+    <!-- Logout Button -->
+    <a href="{{ url_for('logout') }}" class="logout-btn">
+        🚪 Logout
+    </a>
+</div>
+{% endblock %}
